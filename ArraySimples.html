@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<body>
+
+    <div>
+        <input placeholder="Digite um item" class="arredondamento" id="item">
+        <button class="arredondamento" id="adicionar" onclick = 'AdicionarElemento()'>Adicionar</button>
+        <button class="arredondamento" id="Mostrar" onclick = 'MostrarLista()'>Mostrar conteúdo</button>
+        <button class="arredondamento" id="Limpar" onclick="LimparLista()">Limpar</button>
+    </div>
+    <p id="Mensagem">Status</p>
+    <div id = "paragrafo"> </div>
+</body>
+
+<style>
+    .arredondamento{
+        border-radius: 5px;
+   }
+</style>
+<script>
+        const paragrafo = document.getElementById ('paragrafo');
+        
+        let Lista = [];
+  
+
+    function AdicionarElemento(){
+		let item = document.getElementById('item').value;
+        Lista.push(item);
+        console.log (Lista);
+        document.getElementById('Mensagem').textContent = 'Item ' + item + ' adicionado a lista.';
+        paragrafo.textContent = '';
+    };
+    function MostrarLista(){
+        if (Lista == []) {
+            document.getElementById('Mensagem').textContent = 'Não há elementos na lista.';
+            paragrafo.textContent = '';
+        }
+        else{
+
+        
+        document.getElementById('Mensagem').textContent = 'Os elementos da lista são: ';
+        const container = document.getElementById ('paragrafo');
+       container.innerHTML = ``;
+        for (let i = 0; i < Lista.length; i++) {
+						console.log("Número:", i); 
+						
+						const div = document.createElement("div");
+						
+						div.className = "produto";
+						div.innerHTML = `
+						<ul>
+							<li> Indice = ${i}  Produto = ${Lista[i]}</li>
+						</ul>
+						`;
+						container.appendChild(div);
+					
+					}}
+    };
+    function LimparLista(){
+        Lista = [];
+        document.getElementById('Mensagem').textContent = 'Todos os elementos da lista foram deletados.';
+        paragrafo.textContent = '';
+    };
+
+
+</script>
